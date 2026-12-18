@@ -44,6 +44,37 @@ hold_action:
   action: more-info
 ```
 
+## Hold popup on the device tile (optional)
+
+To keep your normal device tile and reach the timer controls from it, hold the tile to open a popup with the dropdown, the countdown and the default minutes. Tap still toggles the device.
+
+This needs the [browser_mod](https://github.com/thomasloven/hass-browser_mod) custom integration. After installing it, restart Home Assistant, add **Browser Mod** under Settings, Devices & services, and register each browser or tablet in the Browser Mod panel in the sidebar. A browser that is not registered ignores the hold.
+
+```yaml
+type: tile
+entity: light.laundry
+tap_action:
+  action: toggle
+hold_action:
+  action: fire-dom-event
+  browser_mod:
+    service: browser_mod.popup
+    data:
+      title: Laundry Light settings
+      content:
+        type: entities
+        entities:
+          - entity: light.laundry
+          - entity: input_select.laundry_light_auto_off_menu
+            name: Auto-off
+          - entity: timer.laundry_light_auto_off
+            name: Time left
+          - entity: input_number.laundry_light_default_minutes
+            name: Default minutes
+```
+
+Use your own entity names. For a fan or switch, swap in that entity and keep the three helpers. If the tile already has features such as a brightness slider, keep them and add the two actions.
+
 ## Behavior
 
 | You do | Result |
