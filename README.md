@@ -92,3 +92,6 @@ Picking a time does not change the default. Edit the Number helper to change it.
 - Tested on Home Assistant 2026.x with a Z-Wave dimmer. Restart survival of a running timer has not been tested; the timer helper has Restore on.
 - The dropdown labels are matched by the blueprint, so they must be spelled exactly as above.
 
+## Support
+
+Quick Timer is free. If it saved you some time, you can [buy me a coffee](https://buy.stripe.com/eVq28t1T5bptaxW9NR87K00).
